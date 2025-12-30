@@ -1,0 +1,25 @@
+#define LDR_PIN 4   // LDR module digital output
+#define OUT1 2      // Output pin 1
+#define OUT2 3      // Output pin 2
+
+void setup() {
+  pinMode(LDR_PIN, INPUT); // LDR as input
+  pinMode(OUT1, OUTPUT);   // output 1
+  pinMode(OUT2, OUTPUT);   // output 2
+}
+
+void loop() {
+  int ldrState = digitalRead(LDR_PIN);
+
+  if (ldrState == HIGH) {
+    // Bright light detected
+    digitalWrite(OUT1, HIGH);
+    digitalWrite(OUT2, HIGH);
+  } else {
+    // Dim or dark
+    digitalWrite(OUT1, LOW);
+    digitalWrite(OUT2, LOW);
+  }
+
+  delay(100); // small delay for stability
+}
